@@ -36,7 +36,7 @@
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
     "@angular/localize": "^22.3.0",
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.65.1",
     "@types/node": "^22.12.0",
@@ -48,7 +48,7 @@
     "stylelint-config-standard-scss": "^18.0.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "8.73.0",
-    "vitest": "^5.1.1",
+    "vitest": "^5.1.2",
     "wrangler": "4.165.0"
   }
 }
