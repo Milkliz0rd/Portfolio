@@ -5,7 +5,7 @@
 # nouvelle image et en propose alors l'empreinte (dependabot.yml).
 
 # 1. build : le jar seul. Tests et analyse statique tournent dans la CI, pas ici.
-FROM eclipse-temurin:25-jdk@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3 AS build
+FROM eclipse-temurin:25-jdk@sha256:eb239215d8ac266fa3bee3a79b24274dcfb53ce7e762d24d2147685435b1aaec AS build
 WORKDIR /build
 # Le wrapper et le pom d'abord : la couche des dépendances ne se refait que si le pom change.
 COPY mvnw pom.xml ./
@@ -15,14 +15,14 @@ COPY src src
 RUN ./mvnw -B -ntp package -DskipTests
 
 # 2. extract : la forme extraite du jar, que demande le cache AOT de Spring Boot.
-FROM eclipse-temurin:25-jdk@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3 AS extract
+FROM eclipse-temurin:25-jdk@sha256:eb239215d8ac266fa3bee3a79b24274dcfb53ce7e762d24d2147685435b1aaec AS extract
 WORKDIR /extract
 COPY --from=build /build/target/portfolio-back.jar ./
 RUN java -Djarmode=tools -jar portfolio-back.jar extract --layers --destination extracted \
     --application-filename application.jar
 
 # 3. runtime : la JRE, l'application extraite et son cache AOT, sans droits d'administration.
-FROM eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa AS runtime
+FROM eclipse-temurin:25-jre@sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c AS runtime
 # source relie le paquet du registre de conteneurs de GitHub au dépôt ; titre et description
 # remplacent ceux de l'image d'Ubuntu, dont ils seraient hérités.
 LABEL org.opencontainers.image.source="https://github.com/Milkliz0rd/Portfolio" \
