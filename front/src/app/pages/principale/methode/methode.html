@@ -1,0 +1,41 @@
+<!-- L'ouverture, sur l'ambiance d'une section : l'en-tête numéroté 04, titre seul (choix C5), qui
+     porte l'id que nomme la section (principale.html). Numéro et id liés : en clair, la règle i18n
+     les prendrait pour des libellés. -->
+<app-ambiance variante="section" class="methode__ouverture">
+  <div class="conteneur-large">
+    <app-entete-section
+      [numero]="'04'"
+      etiquette="Méthode"
+      i18n-etiquette="@@methode.etiquette"
+      [niveau]="2"
+      [titreId]="'titre-methode'"
+    >
+      <ng-container i18n="@@methode.titre">Méthode de travail</ng-container>
+    </app-entete-section>
+  </div>
+</app-ambiance>
+<!-- La suite, sur le fond uni, hors du halo : le récit, puis le renvoi vers la fiche du projet,
+     rendu seulement si ce projet existe (V-09). -->
+<div class="conteneur-large methode__suite">
+  <app-recit-methode [etapes]="etapes" />
+  @if (projet; as vise) {
+    <div class="methode__renvoi">
+      <app-carte
+        variante="pleine"
+        [titre]="vise.titre"
+        [niveauTitre]="3"
+        [lien]="'/projets/' + vise.identifiant"
+        action="Voir la fiche"
+        i18n-action="@@methode.renvoi-action"
+      >
+        <app-etiquette variante="accent" i18n="@@methode.renvoi-etiquette"
+          >La méthode appliquée</app-etiquette
+        >
+        <ng-container i18n="@@methode.renvoi-texte"
+          >La fiche du projet portfolio illustre cette méthode : la démarche, l’architecture et le
+          code source du site.</ng-container
+        >
+      </app-carte>
+    </div>
+  }
+</div>
