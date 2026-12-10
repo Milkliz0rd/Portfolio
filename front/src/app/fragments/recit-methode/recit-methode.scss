@@ -1,0 +1,60 @@
+// Le récit de la méthode, sans mouvement (maquette EC-05) : les étapes l'une sous l'autre, chacune
+// bordée à gauche, plafonnées à la longueur de ligne de la charte ; l'illustration sous le texte,
+// dans son cadre. Les classes de dessin viennent de la feuille des illustrations (TK-66).
+:host {
+  display: block;
+}
+
+.recit__etapes {
+  display: grid;
+  gap: var(--espace-12);
+  max-width: var(--conteneur-texte);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recit__etape {
+  display: grid;
+  gap: var(--espace-3);
+  justify-items: start;
+  min-width: 0;
+  padding-inline-start: var(--espace-5);
+  border-inline-start: 2px solid var(--couleur-bordure);
+}
+
+// Le titre d'une étape, à la taille d'un titre de carte (CO-05).
+.recit__titre {
+  margin: 0;
+  color: var(--couleur-texte);
+  font-size: var(--taille-titre-3);
+  font-weight: var(--graisse-forte);
+  line-height: var(--interligne-sous-titre);
+  letter-spacing: var(--approche-sous-titre);
+}
+
+.recit__texte {
+  margin: 0;
+}
+
+// Le cadre de l'illustration : il se réduit avec la fenêtre, sans jamais la dépasser (320 px).
+.recit__illustration {
+  display: grid;
+  gap: var(--espace-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 26rem;
+  margin: var(--espace-2) 0 0;
+  padding: var(--espace-4);
+  border: var(--bordure-epaisseur) solid var(--verre-bordure);
+  border-radius: var(--arrondi-grand);
+  background: var(--couleur-surface);
+}
+
+.recit__legende {
+  font-family: var(--police-mono);
+  font-size: var(--taille-etiquette);
+  letter-spacing: var(--approche-etiquette);
+  text-transform: uppercase;
+  color: var(--couleur-texte-discret);
+}

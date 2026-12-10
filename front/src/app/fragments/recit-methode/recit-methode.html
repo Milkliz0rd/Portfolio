@@ -1,0 +1,29 @@
+<!-- Les étapes dans l'ordre du contenu. role="list" : une liste sans puces reste annoncée comme
+     telle par VoiceOver. L'illustration vient sous le texte ; son cadre est décoratif. -->
+<ol class="recit__etapes" role="list">
+  @for (etape of vues(); track $index) {
+    <li class="recit__etape">
+      <app-etiquette variante="accent">
+        @if (etape.demonstration) {
+          <ng-container i18n="@@methode.etape-demonstration"
+            >Étape {{ etape.numero }} · exemple de démonstration</ng-container
+          >
+        } @else {
+          <ng-container i18n="@@methode.etape">Étape {{ etape.numero }}</ng-container>
+        }
+      </app-etiquette>
+      <h3 class="recit__titre">{{ etape.intitule }}</h3>
+      @for (paragraphe of etape.texte; track $index) {
+        <p class="recit__texte">{{ paragraphe }}</p>
+      }
+      <figure class="recit__illustration" aria-hidden="true">
+        <ng-container [ngComponentOutlet]="etape.dessin" />
+        @if (etape.demonstration) {
+          <figcaption class="recit__legende" i18n="@@methode.legende-demonstration">
+            Illustration de démonstration
+          </figcaption>
+        }
+      </figure>
+    </li>
+  }
+</ol>
