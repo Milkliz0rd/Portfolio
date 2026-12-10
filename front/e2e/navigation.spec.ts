@@ -87,7 +87,11 @@ test('navigation : le retour arrière quitte la page principale au lieu de remon
   await ouvertSousLEntete(page, 'parcours');
   await entree(page, 'Projets').click();
   await ouvertSousLEntete(page, 'projets');
-  await page.evaluate(() => scrollBy({ top: -1200, behavior: 'instant' }));
+  // Remonter à la section Expérience par son ancre, non d'un nombre de pixels : la page s'allonge à
+  // chaque section posée (Méthode, TK-40), et -1200 px menait d'abord à Expérience, puis à Méthode.
+  await page.evaluate(() =>
+    document.getElementById('experience')?.scrollIntoView({ behavior: 'instant' }),
+  );
   await expect.poll(() => adresse(page)).toBe('/#experience');
   await page.goBack();
   await expect.poll(() => adresse(page)).toBe('/contact');
