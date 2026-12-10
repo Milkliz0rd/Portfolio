@@ -9,7 +9,7 @@ const SECTIONS = [
   ['parcours', 'Parcours'],
   ['competences', 'Compétences'],
   ['experience', 'Expérience'],
-  ['methode', 'EC-05 Méthode de travail'],
+  ['methode', 'Méthode de travail'],
   ['projets', 'EC-06 Liste des projets'],
 ];
 
@@ -51,6 +51,7 @@ describe('Principale', () => {
       ['parcours', 'app-parcours'],
       ['competences', 'app-competences'],
       ['experience', 'app-experience'],
+      ['methode', 'app-methode'],
     ]) {
       expect(page.querySelectorAll(composant), composant).toHaveLength(1);
       expect(page.querySelector(composant)?.parentElement?.id, composant).toBe(ancre);

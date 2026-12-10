@@ -175,6 +175,21 @@ contenu et les libellés de la maquette, ce que vérifient ses tests. L'en-tête
 l'ouverture ; les cartes suivent sur le fond uni, en grille sur le conteneur large : une colonne
 sous 600 px, deux jusqu'à 1199 px, trois au-delà. Rien n'y est encore animé.
 
+**La section Méthode** (`src/app/pages/principale/methode/`) se pose dans l'élément
+`section#methode` de la page principale, nommé par son titre (`titreId` : `titre-methode`). Elle
+s'ouvre sur l'arrière-plan d'ambiance avec l'en-tête numéroté 04, titre « Méthode de travail » seul,
+sans chapô ; puis, sur le fond uni, le récit des étapes de `methode.json` (`src/app/fragments/recit-methode/`),
+sans mouvement : une liste ordonnée, chaque étape avec son étiquette, son intitulé en titre de niveau 3,
+son texte, puis, sous le texte, son illustration, celle que le registre `illustrationsMethode` associe
+à sa clé, dans un cadre décoratif. Tant que l'illustration est une démonstration (clé
+`demonstration-*`), l'étiquette dit « Étape N · exemple de démonstration » et une légende le répète ;
+avec les illustrations définitives, elle devient « Étape N » d'elle-même. Le texte est plafonné à la
+longueur de ligne de la charte, aligné à gauche. Enfin le renvoi « La méthode appliquée » : une carte
+pleine interactive vers `/projets/<renvoi.projet>`, dont le titre est celui du projet lu dans l'index.
+Le projet est cherché au rendu, donc au pré-rendu : s'il n'existe plus, la carte et son lien
+disparaissent du build (V-09), sans lien cassé. Le scénario du récit au défilement (scène, barre de
+progression, étape active) est à TK-55 : rien n'y est encore animé.
+
 ## Styles
 
 Les jetons de la charte graphique sont des propriétés personnalisées CSS, déclarées dans
@@ -881,6 +896,15 @@ traces des échecs dans `test-results/`, non versionnés.
   durée relative (SC-2.0-14) ; `/#experience` ouvert puis rechargé, sous l'en-tête, après le
   démarrage comme avant ; rien ne déborde de 320 à 2560 px, la liste sous le titre, les cartes hors
   du halo, l'une sous l'autre sous 600 px, côte à côte dès 1200 px.
+- `methode.spec.ts`, la section Méthode, ses textes attendus lus dans `methode.json` et dans le
+  fichier du projet visé : dans `section#methode`, enfant direct de la page, nommée par son seul
+  titre, l'en-tête numéroté 04, puis les étapes du contenu, chacune avec son intitulé de niveau 3
+  et son texte ; tous les textes de la section, nœud par nœud, égaux au contenu et aux libellés de
+  la maquette ; le renvoi, seul lien de la section, suivi jusqu'à la fiche du portfolio, dont le
+  titre de niveau 1 est celui du projet (SC-2.0-31) ; `/#methode` ouvert puis rechargé, sous
+  l'en-tête, après le démarrage comme avant (SC-2.0-05) ; rien ne déborde de 320 à 2560 px, les
+  étapes l'une sous l'autre, alignées à gauche, chaque illustration sous son texte, le renvoi hors
+  du halo. L'état « renvoi vers un projet absent » est éprouvé par un test unitaire.
 - `navigation.spec.ts`, l'en-tête : sur la page principale, chaque entrée défile jusqu'à sa section,
   signalée (`aria-current="location"`), sans étape d'historique, et le retour arrière quitte la page ;
   l'entrée signalée et l'adresse suivent la lecture, jusqu'au bout d'un écran de 2560 px ; depuis
